@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故事心理測驗產生器 - 載入中...</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas for result image -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="bg-particles" id="bg-particles"></div>
+    
+    <!-- Global Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Intro Background (Hero Image) -->
+    <div class="intro-bg" id="intro-bg"></div>
+
+    <div class="container">
+        <!-- INTRO SCREEN -->
+        <section id="screen-intro" class="screen active">
+            <div class="intro-content">
+                <div class="badge" id="intro-badge">🔮 心理測驗</div>
+                <h1 class="intro-title" id="intro-title">探索你的內心世界</h1>
+                <p class="intro-desc" id="intro-desc">一個關於選擇、勇氣與自我發現的故事。只需 3 分鐘，揭開你潛意識中的真實人格。</p>
+                
+                <div class="intro-stats">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span id="view-count">...</span> 人已測過
+                    </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-clock"></i>
+                        約 3 分鐘
+                    </div>
+                </div>
+
+                <button class="cta-btn" id="btn-start" onclick="startQuiz()">
+                    <span>開始探索</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="screen-quiz" class="screen">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span id="q-count">第 1 題 / 共 10 題</span>
+                    <span id="q-pct">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="question-card" id="question-card">
+                <div class="q-image-container">
+                    <img id="q-illust" src="" alt="Question Illustration">
+                </div>
+                <div class="q-content">
+                    <h2 id="q-text" class="q-text">載入題目中...</h2>
+                    <p id="q-hint" class="q-hint"></p>
+                </div>
+                <div class="options-grid" id="options-wrap">
+                    <!-- Options will be injected here -->
+                </div>
+                
+                <div class="quiz-footer">
+                    <button class="btn-secondary" id="btn-prev" onclick="prevQ()">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        上一題
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="screen-result" class="screen">
+            <div class="result-container" id="result-capture-area">
+                <div class="result-card" id="result-card">
+                    <!-- Corner Ornaments -->
+                    <div class="corner corner-tl"></div>
+                    <div class="corner corner-tr"></div>
+                    <div class="corner corner-bl"></div>
+                    <div class="corner corner-br"></div>
+
+                    <div class="result-header">
+                        <span class="result-badge">分析結果</span>
+                        <h2 class="result-title" id="res-title">神秘的領航員</h2>
+                    </div>
+
+                    <div class="result-hero">
+                        <img id="res-hero-img" src="" alt="Result Hero">
+                    </div>
+
+                    <div class="result-scores">
+                        <div class="score-main">
+                            <span class="score-label">共鳴指數</span>
+                            <span class="score-value" id="res-score">85</span>
+                        </div>
+                    </div>
+
+                    <div class="result-body">
+                        <div class="result-desc-box">
+                            <h3 class="box-title"><i class="fa-solid fa-scroll"></i> 人格特質</h3>
+                            <p id="res-desc" class="res-desc">你擁有獨特的洞察力與冷靜的判斷力...</p>
+                        </div>
+
+                        <div class="stats-box">
+                            <h3 class="box-title"><i class="fa-solid fa-chart-simple"></i> 詳細數值</h3>
+                            <div id="res-stats-bars" class="stats-bars">
+                                <!-- Stats bars will be injected here -->
+                            </div>
+                        </div>
+
+                        <div class="radar-box">
+                            <canvas id="radar-chart"></canvas>
+                        </div>
+
+                        <div class="result-keywords" id="res-keywords">
+                            <!-- Keywords will be injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="action-btn share-btn" onclick="shareResult()">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    分享結果
+                </button>
+                <button class="action-btn download-btn" onclick="saveResultImage()">
+                    <i class="fa-solid fa-download"></i>
+                    保存圖片
+                </button>
+                <button class="action-btn restart-btn" onclick="resetQuiz()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    再測一次
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="quiz-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

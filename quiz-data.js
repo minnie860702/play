@@ -1,0 +1,184 @@
+const storyQuizData = {
+    title: "幽靈古堡：遺落的禁忌契約",
+    category: "靈異心理測驗",
+    description: "你受邀進入一座被世人遺忘百年的古堡。隨著沉重的大門在你身後關上，一場挑戰膽識與人性的深夜冒險就此展開。你的每一個抉擇，都將決定你最終的命運。",
+    introImage: "castle_intro_1778749048292.png",
+    questions: [
+        {
+            text: "你站在鏽跡斑斑的鐵門前，古堡在月光下顯得陰森可怖。你會如何進入？",
+            hint: "這是冒險的第一步",
+            image: "castle_gate_1778749200783.png",
+            options: [
+                { label: "大聲敲門，宣告你的到來", score: 0, dimensions: { 勇氣: 10, 謹慎: 2, 神秘: 2 } },
+                { label: "翻過側邊的矮牆，從花園繞道", score: 1, dimensions: { 勇氣: 6, 謹慎: 8, 神秘: 4 } },
+                { label: "先在門口撒下一圈辟邪鹽粉", score: 2, dimensions: { 勇氣: 4, 謹慎: 10, 神秘: 6 } },
+                { label: "觀察門上的浮雕，尋找隱藏機關", score: 3, dimensions: { 勇氣: 5, 謹慎: 7, 神秘: 9 } }
+            ]
+        },
+        {
+            text: "走廊上的肖像畫似乎都在盯著你看，其中有一塊牆面是空的，掛鉤還在。你會？",
+            hint: "牆上的空位彷彿在等待著什麼",
+            image: "moving_portraits_1778749438873.png",
+            options: [
+                { label: "將自己的外套掛上去，開個小玩笑", score: 0, dimensions: { 幽默: 10, 恐懼: 2, 好奇: 5 } },
+                { label: "伸手觸摸空牆面，尋找密道", score: 3, dimensions: { 幽默: 2, 恐懼: 4, 好奇: 10 } },
+                { label: "低頭快速走過，絕對不看那些畫", score: 1, dimensions: { 幽默: 1, 恐懼: 10, 好奇: 2 } },
+                { label: "對著空位優雅行禮，表示敬意", score: 2, dimensions: { 幽默: 7, 恐懼: 5, 好奇: 8 } }
+            ]
+        },
+        {
+            text: "宴會廳擺滿了冒煙的熱騰騰佳餚，但四周空無一人，只有燭火在微微跳動。",
+            hint: "誘惑與不安並存",
+            image: "ghostly_feast_1778749539424.png",
+            options: [
+                { label: "坐下來吃一口，反正肚子餓了", score: 0, dimensions: { 慾望: 10, 自律: 2, 洞察: 3 } },
+                { label: "檢查食物是否帶有腐臭味或毒素", score: 1, dimensions: { 慾望: 3, 自律: 9, 洞察: 8 } },
+                { label: "大喊「有人在嗎？」打破沉寂", score: 2, dimensions: { 慾望: 5, 自律: 6, 洞察: 5 } },
+                { label: "立刻離開這間令人毛骨悚然的餐廳", score: 3, dimensions: { 慾望: 2, 自律: 10, 洞察: 4 } }
+            ]
+        },
+        {
+            text: "你在鏡中看到一個模糊的身影站在你身後，但轉頭一看，背後卻空空如也。",
+            hint: "虛幻與現實的交界",
+            image: "https://gemini.google.com/share/456983761f7e",
+            options: [
+                { label: "對著鏡子詢問：「你是誰？」", score: 2, dimensions: { 通靈: 9, 冷靜: 8, 攻擊: 3 } },
+                { label: "一拳揮向鏡面，打破這個幻象", score: 0, dimensions: { 通靈: 2, 冷靜: 3, 攻擊: 10 } },
+                { label: "閉上眼睛默念咒語，試圖驅散陰影", score: 1, dimensions: { 通靈: 10, 冷靜: 9, 攻擊: 2 } },
+                { label: "拔腿就跑，尋找有光的地方", score: 3, dimensions: { 通靈: 4, 冷靜: 2, 攻擊: 5 } }
+            ]
+        },
+        {
+            text: "你進入一間圖書館，書籍在空中無聲飛舞。其中一本書落在你面前展開。",
+            hint: "知識有時比陰影更危險",
+            image: "https://gemini.google.com/share/f2821b30dc19",
+            options: [
+                { label: "閱讀內容，試圖理解古堡的歷史", score: 2, dimensions: { 好奇: 10, 警覺: 4, 靈感: 8 } },
+                { label: "用手蓋住書頁，不敢看上面的文字", score: 1, dimensions: { 好奇: 2, 警覺: 9, 靈感: 3 } },
+                { label: "將書放回架上，保持原樣", score: 0, dimensions: { 好奇: 5, 警覺: 8, 靈感: 5 } },
+                { label: "撕下一頁帶走作為紀念", score: 3, dimensions: { 好奇: 7, 警覺: 2, 靈感: 9 } }
+            ]
+        },
+        {
+            text: "花園裡開滿了在夜間發光的奇異花朵，隱約傳來像是人類的低語聲。",
+            hint: "自然界也有其不祥之處",
+            image: "https://gemini.google.com/share/aba575cc7c6a",
+            options: [
+                { label: "湊近傾聽那些低語在說什麼", score: 3, dimensions: { 探求: 10, 意志: 3, 敏感: 9 } },
+                { label: "採摘一朵花放入懷中", score: 0, dimensions: { 探求: 6, 意志: 5, 敏感: 4 } },
+                { label: "拿出噴霧劑試圖讓花朵枯萎", score: 1, dimensions: { 探求: 2, 意志: 9, 敏感: 2 } },
+                { label: "默默在花園小徑穿過，不作停留", score: 2, dimensions: { 探求: 4, 意志: 10, 敏感: 6 } }
+            ]
+        },
+        {
+            text: "在玩偶室裡，數百雙玻璃眼睛盯著你。你感覺到身後的玩偶動了一下。",
+            hint: "無生命物體的惡意",
+            image: "https://gemini.google.com/share/904474d54f9f",
+            options: [
+                { label: "轉身猛踢那個動彈的玩偶", score: 0, dimensions: { 勇猛: 10, 崩潰: 2, 暴力: 9 } },
+                { label: "抱起一個看起來最可愛的玩偶", score: 3, dimensions: { 勇猛: 3, 崩潰: 5, 暴力: 2 } },
+                { label: "對著房間大聲說「我不怕你們」", score: 1, dimensions: { 勇猛: 8, 崩潰: 6, 暴力: 5 } },
+                { label: "屏住呼吸，緩慢倒退離開房間", score: 2, dimensions: { 勇猛: 5, 崩潰: 9, 暴力: 1 } }
+            ]
+        },
+        {
+            text: "鐘塔巨大的鐘擺正倒著運行，每跳一下，你的心跳似乎也慢了一拍。",
+            hint: "時間的詛咒正在蔓延",
+            image: "https://gemini.google.com/share/6b8e60e78f23",
+            options: [
+                { label: "試圖搬動齒輪，讓時鐘恢復正常", score: 1, dimensions: { 秩序: 9, 混亂: 2, 挑戰: 8 } },
+                { label: "閉上眼數著自己的脈搏，對抗干擾", score: 2, dimensions: { 秩序: 10, 混亂: 4, 挑戰: 6 } },
+                { label: "在鐘塔牆上刻下今天的日期", score: 0, dimensions: { 秩序: 6, 混亂: 5, 挑戰: 4 } },
+                { label: "大聲唱歌來蓋過鐘擺的聲響", score: 3, dimensions: { 秩序: 2, 混亂: 10, 挑戰: 7 } }
+            ]
+        },
+        {
+            text: "地下室深處有一個散發微光的寶箱，周圍佈滿了黑色的黏稠物質。",
+            hint: "最後的財富與陷阱",
+            image: "https://gemini.google.com/share/4765dc28d7e7",
+            options: [
+                { label: "不顧黏稠物，直接伸手打開寶箱", score: 0, dimensions: { 貪婪: 10, 守貧: 2, 冒險: 9 } },
+                { label: "用火把燃燒周圍的黏液", score: 1, dimensions: { 貪婪: 4, 守貧: 8, 冒險: 7 } },
+                { label: "繞過寶箱，尋找通往出口的路", score: 2, dimensions: { 貪婪: 2, 守貧: 10, 冒險: 4 } },
+                { label: "對著寶箱自言自語，試圖對話", score: 3, dimensions: { 貪婪: 6, 守貧: 5, 冒險: 10 } }
+            ]
+        },
+        {
+            text: "最後一扇沉重的大門前傳來低語：「留下你的一樣東西，我就讓你通過。」",
+            hint: "代價與解脫的終章",
+            image: "https://gemini.google.com/share/50d0a0dd679f",
+            options: [
+                { label: "交出一件隨身首飾", score: 0, dimensions: { 物質: 10, 情感: 4, 靈魂: 2 } },
+                { label: "割破手指，滴下一滴鮮血", score: 1, dimensions: { 物質: 5, 情感: 6, 靈魂: 8 } },
+                { label: "閉上眼，交出一段深刻的記憶", score: 2, dimensions: { 物質: 2, 情感: 10, 靈魂: 10 } },
+                { label: "試圖用肩膀撞開這扇門", score: 3, dimensions: { 物質: 6, 情感: 2, 靈魂: 4 } }
+            ]
+        }
+    ],
+    results: [
+        {
+            min: 0, max: 3,
+            title: "孤傲的驅魔人",
+            desc: "你展現了超乎常人的理智與果敢。你更相信行動與力量，沒有任何陰影能阻擋你的腳步。你是黑暗中唯一的破壞者。",
+            image: "res_exorcist_1778749103056.png",
+            keywords: ["果敢", "理智", "守護者", "無畏"],
+            radarData: { "勇氣值": 98, "冷靜度": 85, "洞察力": 60, "鬼化程度": 12, "靈覺度": 30 }
+        },
+        {
+            min: 4, max: 7,
+            title: "聖光守護者",
+            desc: "你心存正義與秩序。即使在最深邃的恐懼中，你依然守護著內心的防線。你是古堡中不滅的微光，象徵著人類最後的意志。",
+            image: "https://images.unsplash.com/photo-1519074063912-ad2fe3f51964?auto=format&fit=crop&q=80&w=1000",
+            keywords: ["正義", "堅毅", "光輝", "紀律"],
+            radarData: { "勇氣值": 88, "冷靜度": 92, "洞察力": 55, "鬼化程度": 20, "靈覺度": 45 }
+        },
+        {
+            min: 8, max: 11,
+            title: "靈巧的財寶獵人",
+            desc: "你靈活且機智，古堡對你而言不只是恐怖之處，更是一座巨大的迷宮寶庫。你能巧妙地避開致命危險，並從中帶走屬於你的戰利品。",
+            image: "https://images.unsplash.com/photo-1620336655055-088d06e76fb0?auto=format&fit=crop&q=80&w=1000",
+            keywords: ["機敏", "財富", "靈活", "實踐"],
+            radarData: { "勇氣值": 70, "冷靜度": 65, "洞察力": 82, "鬼化程度": 30, "靈覺度": 50 }
+        },
+        {
+            min: 12, max: 15,
+            title: "古堡的祕密繼承者",
+            desc: "你與這座古堡有著神祕的連結。你對未知的探索欲大於恐懼，能以優雅姿態面對靈異。或許你本就屬於這裡，只是遺忘了回家的路。",
+            image: "res_heir_1778749137246.png",
+            keywords: ["優雅", "好奇", "神秘", "兼容"],
+            radarData: { "勇氣值": 75, "冷靜度": 90, "洞察力": 92, "鬼化程度": 35, "靈覺度": 70 }
+        },
+        {
+            min: 16, max: 19,
+            title: "深淵的占星術師",
+            desc: "你醉心於古堡中的知識與命運。你能在混亂的星象中找到規律，即使那是通往毀滅的規律。你與禁忌的知識共存，靈魂已部分融入黑暗。",
+            image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=1000",
+            keywords: ["睿智", "孤僻", "星象", "預言"],
+            radarData: { "勇氣值": 60, "冷靜度": 78, "洞察力": 95, "鬼化程度": 55, "靈覺度": 85 }
+        },
+        {
+            min: 20, max: 23,
+            title: "幽冥的吟遊詩人",
+            desc: "你將恐懼轉化為樂章，將絕望譜寫成史詩。你遊走在生死邊緣，用聲音安撫亡魂，也用聲音記錄這場不被世人知曉的悲劇。",
+            image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&q=80&w=1000",
+            keywords: ["藝術", "感性", "樂章", "遊歷"],
+            radarData: { "勇氣值": 55, "冷靜度": 60, "洞察力": 80, "鬼化程度": 65, "靈覺度": 90 }
+        },
+        {
+            min: 24, max: 27,
+            title: "被選中的祭品",
+            desc: "你擁有極高的共情與靈覺，能感受到亡魂的悲傷。你的溫柔與犧牲精神讓亡魂敬畏，但也讓你成為了古堡契約中不可或缺的祭品。",
+            image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=1000",
+            keywords: ["感性", "犧牲", "靈覺", "純粹"],
+            radarData: { "勇氣值": 40, "冷靜度": 50, "洞察力": 88, "鬼化程度": 90, "靈覺度": 95 }
+        },
+        {
+            min: 28, max: 30,
+            title: "古堡的新主人",
+            desc: "你徹底掌握了古堡的力量，甚至超越了原本的契約。你不再是訪客，而是這裡的主宰。黑暗為你服侍，陰影是你的披風。",
+            image: "https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&q=80&w=1000",
+            keywords: ["主宰", "深邃", "權力", "永恆"],
+            radarData: { "勇氣值": 85, "冷靜度": 98, "洞察力": 99, "鬼化程度": 100, "靈覺度": 100 }
+        }
+    ]
+};
